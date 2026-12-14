@@ -1,5 +1,7 @@
 [![Lean 4](https://img.shields.io/github/actions/workflow/status/catskillsresearch/lyasoff2016/build.yml?label=Lean%204)](https://github.com/catskillsresearch/lyasoff2016/actions/workflows/build.yml)
 [![Palomar](https://img.shields.io/badge/Palomar-2026--11--19--000018-0f766e.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000018&version=1)
+[![Zenodo 24400376](https://img.shields.io/badge/Zenodo-24400376-0f766e.svg)](https://zenodo.org/records/24400376) 
+[![HAL.science hal-05875575v1](https://img.shields.io/badge/HAL.science-hal--05875575v1-0f766e.svg)](https://hal.science/hal-05875575) 
 
 # Formalization of Lyasoff's Asian Option Model
 
