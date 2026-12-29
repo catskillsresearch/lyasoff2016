@@ -20,7 +20,6 @@ view.pdf
 *.gist.bak
 figures/
 /hexagon/
-.cache/
 
 # Local OCR / agent noise (not part of Palomar snapshot)
 .cursor/
