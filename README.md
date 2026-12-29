@@ -125,11 +125,8 @@ top-level section, including References, starts on a fresh page.
 Hexagon ([hexagonmath.org](https://hexagonmath.org/)) compiles an uploaded zip with
 pdfLaTeX + BibTeX and no shell-escape. The submission archive is the flat
 [`lyasoff2016-hexagon.zip`](lyasoff2016-hexagon.zip) at the repository root
-(main file `lyasoff2016.tex`, figures and `references.bib` beside it). This
-edition does not print the Lean listings. Each module links to its source file
-in the Palomar Archive snapshot
-[`2c80684d62f4c38762b01519a0cc983d11951bb2`](https://github.com/PalomarArchive/catskillsresearch--lyasoff2016--8ca0f2d743aa/tree/2c80684d62f4c38762b01519a0cc983d11951bb2).
-The regular `Asian.pdf` build still prints the listings.
+(main file `lyasoff2016.tex`, Lean listings inlined, figures and `references.bib`
+beside it).
 
 ```bash
 bash scripts/build_arxiv_tex.sh          # → arxiv.tex + lean-listings/ + figures/
