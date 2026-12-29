@@ -119,3 +119,17 @@ The build runs BibTeX on `references.bib`, checks for unresolved citations,
 and includes every entry (`\nocite{*}`), including all pinned Lake repositories.
 The title page is followed by a dedicated multi-page table of contents; every
 top-level section, including References, starts on a fresh page.
+
+## Hexagon package
+
+Hexagon ([hexagonmath.org](https://hexagonmath.org/)) compiles an uploaded zip with
+pdfLaTeX + BibTeX and no shell-escape. The submission archive is the flat
+[`lyasoff2016-hexagon.zip`](lyasoff2016-hexagon.zip) at the repository root
+(main file `lyasoff2016.tex`, Lean listings inlined, figures and `references.bib`
+beside it).
+
+```bash
+bash scripts/build_arxiv_tex.sh          # → arxiv.tex + lean-listings/ + figures/
+python3 scripts/build_hexagon.py         # → lyasoff2016-hexagon.zip
+```
+
