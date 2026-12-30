@@ -2,8 +2,6 @@
 
 **Lyasoff (2016), p. 1082, (5.8)**
 
-With the help of the Sage system again, we arrive for $p = 2, 3, 4$ at the expressions
-
 $$
 \begin{aligned}
 g_{t,2}(y) &= \frac{1}{4\pi i} e^{-2\frac{y^2}{t}}, \quad y \in \mathbb{R}, \\

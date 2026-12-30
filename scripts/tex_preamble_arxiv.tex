@@ -48,9 +48,28 @@
   \renewcommand{\headrulewidth}{0pt}%
 }
 
-% Nowakowska source quotations (scott2013-style breakable boxes).
+% Brief verbatim source excerpts from Lyasoff (2016) (breakable boxes).
 \usepackage[breakable,skins]{tcolorbox}
 \definecolor{LeanGreen}{RGB}{20,120,80}
+\newtcolorbox{rightsnotice}{%
+  breakable,
+  enhanced,
+  colback=black!3,
+  colframe=black!65,
+  boxrule=0.6pt,
+  arc=1.5pt,
+  left=8pt, right=8pt, top=4pt, bottom=5pt,
+  before skip=0.6\baselineskip,
+  after skip=0.6\baselineskip,
+  fontupper=\footnotesize,
+  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{0.3em}},
+  title={Rights and Licensing Notice},
+  fonttitle=\sffamily\bfseries\footnotesize,
+  colbacktitle=black!10,
+  coltitle=black!90,
+  toptitle=2pt,
+  bottomtitle=2pt,
+}
 \newtcolorbox{sourcequote}[1]{%
   breakable,
   enhanced,
@@ -82,6 +101,13 @@
 \definecolor{sortcolor}{rgb}{0.1, 0.5, 0.1}
 \definecolor{attributecolor}{rgb}{0.7, 0.1, 0.1}
 
+% The Lean listings language below is reproduced from lstlean.tex in the Lean 4
+% repository (doc/latex/lstlean.tex, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a,
+% https://github.com/leanprover/lean4/blob/b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a/doc/latex/lstlean.tex).
+% Defined by Jeremy Avigad, 2015, by modifying Assia Mahboubi's SSR style;
+% Unicode replacements taken from Olivier Verdier's unixode.sty.
+% Licensed under the Apache License, Version 2.0; a copy of the license is
+% included in this archive as LICENSE. Modified here: blank lines removed.
 \input{lstlean}
 
 \lstdefinestyle{leanbox}{

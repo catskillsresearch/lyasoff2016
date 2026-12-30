@@ -242,11 +242,19 @@ _SOURCE_HEADER_RE = re.compile(
     r"^\*\*((?:Lyasoff|Nowakowska)\b.*?)\*\*\s*$",
 )
 
+_SUMMARY_HEADER_RE = re.compile(
+    r"^\*\*Summary\s+[—-]\s*(.*?)\*\*\s*$",
+)
+
 _DEFAULT_SOURCE_TITLE = r"Lyasoff, \emph{Finance Stoch.} (2016)"
 
 
 def _is_source_header(stripped: str) -> bool:
-    return bool(_SOURCE_HEADER_RE.match(stripped))
+    return bool(_SOURCE_HEADER_RE.match(stripped) or _SUMMARY_HEADER_RE.match(stripped))
+
+
+def _is_summary_header(stripped: str) -> bool:
+    return bool(_SUMMARY_HEADER_RE.match(stripped))
 
 
 def source_header_to_title(header: str) -> str:
@@ -321,6 +329,35 @@ def _one_sourcequote(title: str, body: str) -> str:
     return f"\\begin{{sourcequote}}{{{title}}}\n{inner}\n\\end{{sourcequote}}\n"
 
 
+def _one_summary(header: str, body: str) -> str:
+    """Render an original summary as ordinary prose (outside quotation boxes)."""
+    m = _SUMMARY_HEADER_RE.match(header.strip())
+    ref = m.group(1).strip() if m else "Lyasoff (2016)"
+    ref = ref.replace("–", "--").replace("—", "---")
+    ref = re.sub(r"\bpp\.\s*", "pp.~", ref)
+    ref = re.sub(r"\bp\.\s*", "p.~", ref)
+    esc = {
+        "\\": "\\textbackslash{}", "&": "\\&", "%": "\\%", "#": "\\#",
+        "_": "\\_", "{": "\\{", "}": "\\}", "^": "\\^{}", "$": "\\$",
+        "~": "\\textasciitilde{}",
+    }
+    out: list[str] = []
+    i = 0
+    while i < len(ref):
+        if ref.startswith(".~", i):
+            out.append(".~")
+            i += 2
+            continue
+        out.append(esc.get(ref[i], ref[i]))
+        i += 1
+    ref_tex = "".join(out)
+    if not body.endswith("\n"):
+        body += "\n"
+    inner = pandoc_to_latex(body, shift=False)
+    inner = cleanup_pandoc_latex(inner).strip()
+    return f"\\par\\medskip\\noindent\\textbf{{Summary ({ref_tex}).}}\\ {inner}\n\\par\\medskip\n"
+
+
 def source_block_latex(markdown: str) -> str:
     """Render paper ascriptions as green ``sourcequote`` boxes (one per bold header)."""
     # Drop the markdown-preview <div class="sourcequote" ...> wrappers emitted by
@@ -350,11 +387,14 @@ def source_block_latex(markdown: str) -> str:
 
     parts: list[str] = []
     for header, body_lines in chunks:
-        title = (
-            source_header_to_title(header) if header else _DEFAULT_SOURCE_TITLE
-        )
         body = "\n".join(body_lines).strip("\n") + "\n"
-        parts.append(_one_sourcequote(title, body))
+        if header and _is_summary_header(header):
+            parts.append(_one_summary(header, body))
+        else:
+            title = (
+                source_header_to_title(header) if header else _DEFAULT_SOURCE_TITLE
+            )
+            parts.append(_one_sourcequote(title, body))
     return "\n".join(parts)
 
 def lean_block_latex(code: str, listing_name: str) -> str:
@@ -701,6 +741,26 @@ def build_title_page(abstract_latex: str) -> str:
         \\begin{{abstract}}
         {abstract_latex.strip()}
         \\end{{abstract}}
+
+        \\begin{{rightsnotice}}
+        This writeup is offered under the CC~BY~4.0 license and the original
+        Lean~4 formalization code under the Apache License, Version~2.0,
+        \\textbf{{excluding}} third-party material. All brief verbatim excerpts
+        from Andrew Lyasoff, \\emph{{Another look at the integral of exponential
+        Brownian motion and the pricing of Asian options}}, Finance and
+        Stochastics 20 (2016), 1061--1096 (appearing in green quotation boxes),
+        as well as any numerical values from Tables~1--4 of that article
+        transcribed as data in the registered Lean listings
+        (\\texttt{{Lyasoff2016/TableParams.lean}},
+        \\texttt{{Lyasoff2016/TableClassical.lean}}, and
+        \\texttt{{Lyasoff2016/TableClaim.lean}}), are \\textbf{{not}} covered
+        by the CC~BY~4.0 or Apache-2.0 licenses and remain under the copyright
+        and rights of their respective holders. Unboxed passages labeled
+        \\textbf{{Summary}} are original paraphrases by the author of this
+        formalization citing the corresponding pages, sections, equations, and
+        tables of Lyasoff~(2016). Tables~1--4 are not reproduced in the text;
+        readers are referred to pp.~1094--1095 of the published article.
+        \\end{{rightsnotice}}
 
         \\clearpage
         \\tableofcontents
