@@ -1,58 +1,17 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Lyasoff (2016), p. 1092, Remark 6.1**
-
-**Remark 6.1** The numerical integration described in this section is not specific to Asian options and can be applied to more general integrals of the form
+**Lyasoff (2016), pp. 1092–1093, Asian call price and (6.2)**
 
 $$
-\int_0^\infty \mathrm{d}w \int_0^\infty \mathrm{d}u\, B(w)\, C(u, w)\, g_{\sigma^2 t,\,4}\!\left(u - i\frac{\pi}{2}\right) \int_0^\infty \frac{f(x)}{x^4}\, e^{-\frac{1}{x}A(u,w)}\,\mathrm{d}x
+e^{-rT}\mathbb{E}^{\mathbb{Q}}\left[\left(\frac{1}{T}S_0\int_0^T e^{\sigma W_s + (r-\frac{1}{2}\sigma^2)s}\,ds - K\right)^+\right] = e^{-rT}\frac{S_0}{T}\int_0^\infty\int_0^\infty \Re\bigl(F_{t,\sigma,\mu,k}(u,w)\bigr)\,du\,dw
 $$
 
-</div>
-
-<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
-
-**Lyasoff (2016), p. 1089, expected values of the form E[f(∫ e^{σW+μs} ds)]**
-
-Now we turn to the computation of expected values of the form
-
 $$
-\mathbb{E}\left[f\left(\int_0^t e^{\sigma W_s + \mu s}\,\mathrm{d}s\right)\right],
+\frac{e^{-rT}}{T}\int_0^\infty\int_0^\infty \Re\bigl(F_{t,\sigma,\mu,k}(u,w)\bigr)\,du\,dw - e^{-rT}\frac{K}{S_0}\int_0^\infty\int_0^\infty \Re\bigl(F'_{t,\sigma,\mu,k}(u,w)\bigr)\,du\,dw. \qquad\text{(6.2)}
 $$
 
 </div>
 
-<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+**Summary — Lyasoff (2016), pp. 1089–1093, general payoffs, Remark 6.1, and market pricing**
 
-**Lyasoff (2016), p. 1093, price of an Asian call**
-
-the dynamics of $(S_t)$ are given by $dS_t = \sigma S_t\,dW_t + r S_t\,dt$, where $W_t$, $t \geq 0$, is a $\mathbb{Q}$-Brownian motion. The price at time $t = 0$ of an Asian (average) call option with strike price $K > 0$ and maturity date $T > 0$ is
-
-$$
-\begin{aligned}
-&e^{-rT}\mathbb{E}^{\mathbb{Q}}\left[\left(\frac{1}{T}S_0\int_0^T e^{\sigma W_s + (r-\frac{1}{2}\sigma^2)s}\,ds - K\right)^+\right] \\
-&= e^{-rT}\frac{S_0}{T}\mathbb{E}^{\mathbb{Q}}\left[\left(\int_0^T e^{\sigma W_s + (r-\frac{1}{2}\sigma^2)s}\,ds - \frac{KT}{S_0}\right)^+\right] \\
-&= e^{-rT}\frac{S_0}{T}\int_0^\infty\int_0^\infty \Re\bigl(F_{t,\sigma,\mu,k}(u,w)\bigr)\,du\,dw
-\end{aligned}
-$$
-
-</div>
-
-<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
-
-**Lyasoff (2016), pp. 1091–1093, (6.1), (6.2)**
-
-can be integrated numerically in the domain $\mathbb{R}_+ \times \mathbb{R}_+$, and we are only interested in the real part of the result. Some of the widely used (and highly efficient) numerical integration packages will not accept functions that do not evaluate to real floats—`numerical_integral` and `nintegral` in Sage are in this category.$^{13}$ However, the symbolic platform in Sage is capable of segregating the real and imaginary parts of the above functions in symbolic form (one of the advantages of the $\frac{\pi}{2}$-formula), providing closed-form expressions in terms of special functions for $\Re\bigl(F_{t,\sigma,\mu,k}(u, w)\bigr)$ and $\Im\bigl(F_{t,\sigma,\mu,k}(u, w)\bigr)$. The integrals
-
-$$
-\int_0^\infty \int_0^\infty \Re\bigl(F_{t,\sigma,\mu,k}(u, w)\bigr)\,du\,dw, \quad \int_0^\infty \int_0^\infty \Re\bigl(F'_{t,\sigma,\mu,k(\alpha)}(u, w)\bigr)\,du\,dw \qquad\text{(6.1)}
-$$
-
-$$
-\begin{aligned}
-&\frac{e^{-rT}}{T}\int_0^\infty\int_0^\infty \Re\bigl(F_{t,\sigma,\mu,k}(u,w)\bigr)\,du\,dw \\
-&\quad - e^{-rT}\frac{K}{S_0}\int_0^\infty\int_0^\infty \Re\bigl(F'_{t,\sigma,\mu,k}(u,w)\bigr)\,du\,dw. \qquad\text{(6.2)}
-\end{aligned}
-$$
-
-</div>
+In §6 (p. 1089), Lyasoff applies the $\pi/2$-formula of order $p = 4$ to compute expectations $\mathbb{E}\bigl[f\bigl(\int_0^t e^{\sigma W_s + \mu s}\,\mathrm{d}s\bigr)\bigr]$; Remark 6.1 (p. 1092) notes that the same double-integral representation extends to general payoff functions $f$ via $\int_0^\infty x^{-4} f(x) e^{-A(u,w)/x}\,\mathrm{d}x$. Under geometric Brownian motion $\mathrm{d}S_t = \sigma S_t\,\mathrm{d}W_t + r S_t\,\mathrm{d}t$ (p. 1093), setting $\mu = r - \frac{1}{2}\sigma^2$ and $k = KT/S_0$ gives the time-0 Asian call price above and its spot-delta formula (6.2).

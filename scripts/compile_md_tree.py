@@ -365,16 +365,27 @@ def wrap_orphan_tex_display(text: str) -> str:
     return "".join(out)
 
 
+def _map_nonfenced_lines(text: str, fn) -> str:
+    out: list[str] = []
+    in_fence = False
+    for line in text.splitlines(keepends=True):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        out.append(line if in_fence else fn(line))
+    return "".join(out)
+
+
 def demote_headings(text: str, by: int) -> str:
     if by <= 0:
         return text
 
     def repl(m: re.Match[str]) -> str:
         level = len(m.group(1))
-        new_level = min(level + by, 6)
-        return "#" * new_level + " " + m.group(2)
+        return "#" * min(6, level + by) + " " + m.group(2)
 
-    return HEADING_RE.sub(repl, text)
+    return _map_nonfenced_lines(text, lambda ln: HEADING_RE.sub(repl, ln))
 
 
 def indent_columns(indent: str) -> int:
@@ -387,15 +398,24 @@ def shift_headings(text: str, delta: int) -> str:
 
     def repl(m: re.Match[str]) -> str:
         level = len(m.group(1))
-        new_level = min(max(level + delta, 1), 6)
+        new_level = max(1, min(6, level + delta))
         return "#" * new_level + " " + m.group(2)
 
-    return HEADING_RE.sub(repl, text)
+    return _map_nonfenced_lines(text, lambda ln: HEADING_RE.sub(repl, ln))
 
 
 def align_body_headings(text: str, base_level: int) -> str:
     """Shift headings so the shallowest one in ``text`` is ``base_level``."""
-    levels = [len(m.group(1)) for m in HEADING_RE.finditer(text)]
+    levels: list[int] = []
+    in_fence = False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            m = HEADING_RE.match(line)
+            if m:
+                levels.append(len(m.group(1)))
     if not levels:
         return text
     delta = base_level - min(levels)
@@ -563,6 +583,18 @@ def expand_import(
                 )
                 if proc.returncode != 0 or not pdf.is_file():
                     return f"\n\n*dot→PDF failed:* `{rel}`\n\n"
+            return f"\n\n![{caption}]({pdf.relative_to(ROOT).as_posix()})\n\n"
+        rsvg = shutil.which("rsvg-convert")
+        if rsvg:
+            if not pdf.is_file():
+                proc = subprocess.run(
+                    [rsvg, "-f", "pdf", "-o", str(pdf), str(target)],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                if proc.returncode != 0 or not pdf.is_file():
+                    return f"\n\n*rsvg-convert→PDF failed:* `{rel}`\n\n"
             return f"\n\n![{caption}]({pdf.relative_to(ROOT).as_posix()})\n\n"
         if not png.is_file():
             convert = shutil.which("convert")

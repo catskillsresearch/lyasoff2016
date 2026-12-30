@@ -9,6 +9,16 @@ The Lean library `Lyasoff2016` follows the paper’s section order. Density iden
 
 **Faithfulness note (Yor / Rem 5.1).** The paper recovers Yor by specializing a previously proved $\pi$-density. Lean reaches the same joint law by Laplace matching: `yorDensity` is identified with `jointLaw`, and density is often transferred *from* Yor *to* the $\pi$-family rather than the other way around.
 
+**Rights and source-excerpt conventions.** Throughout §§1–6, green quotation
+boxes contain only brief verbatim mathematical statements or displays from
+Lyasoff (2016) [@lyasoff2016] directly needed by the formalization; those
+excerpts (and any numerical values from Tables 1–4 transcribed as data in the
+registered Lean listings) are excluded from the CC BY 4.0 and Apache-2.0
+licenses and remain under the rights of their copyright holders. Unboxed
+passages labeled **Summary** are original paraphrases with explicit page,
+section, equation, and table references to Lyasoff (2016). Tables 1–4 are not
+reproduced in this writeup; readers are referred to pp. 1094–1095 of the
+published article.
 ## Sources, software and AI assistance
 
 The Brownian-motion and stochastic-calculus proofs build on the pinned

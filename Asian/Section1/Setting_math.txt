@@ -2,8 +2,6 @@
 
 **Lyasoff (2016), p. 1061, (1.1)**
 
-The present paper is a follow-up to Marc Yor’s discovery [33] of an integral formula for the density of the distribution of the integral of exponential Brownian motion taken over a finite time interval: with $\sigma = 2$, one has
-
 $$
 \begin{aligned}
 \phi_{t,\sigma}(x,y) &:= \frac{1}{\mathrm{d}x\,\mathrm{d}y}\,\mathbb{P}\!\left[\int_0^t e^{\sigma W_s}\,\mathrm{d}s \in \mathrm{d}x,\, W_t \in \mathrm{d}y\right] \\
@@ -14,50 +12,6 @@ $$
 
 </div>
 
-<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+**Summary — Lyasoff (2016), pp. 1061–1063, (1.1)–(1.3); p. 1065, Proposition 2.2**
 
-**Lyasoff (2016), p. 1065, Proposition 2.2**
-
-**Proposition 2.2.** *Given any $t>0$, $\sigma>0$ and $\nu<0$, the densities*
-
-$$
-\phi_{t,\sigma}(x \mid y) := \frac{1}{dx}\,\mathbb{P}\left[\int_0^t e^{\sigma W_s}\,ds \in dx \,\middle|\, W_t = y\right], \qquad x>0,\; -\infty < y < \infty,
-$$
-
-$$
-\phi_{t,\sigma}(x,y) := \frac{1}{dx\,dy}\,\mathbb{P}\left[\int_0^t e^{\sigma W_s}\,ds \in dx,\; W_t \in dy\right]
-$$
-
-$$
-= \frac{1}{\sqrt{2\pi t}}\,e^{-\frac{1}{2t}y^2}\,\phi_{t,\sigma}(x \mid y), \qquad x>0,\; -\infty < y < \infty,
-$$
-
-$$
-\psi_{\sigma,\nu}(x) := \frac{1}{dx}\,\mathbb{P}\left[\int_0^\infty e^{\sigma W_s + \nu s}\,ds \in dx\right], \qquad x>0,
-$$
-
-*have the following properties:*
-
-</div>
-
-<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
-
-**Lyasoff (2016), p. 1062, (1.2)**
-
-which shows that the order of integration is crucial (Fubini’s theorem does not hold). This limits significantly the applicability of (1.1). It is important to understand the intrinsic reason why the above triple integral fails to exist: the point is that (1.1) is essentially an integral (convolution) of probability densities of the form
-
-$$
-\mathbb{R}_{++}\ni x\mapsto \frac{a^{p-1}}{\Gamma(p-1)}\,\frac{1}{x^p}\,e^{-\frac{a}{x}},\qquad a>0,\qquad\text{(1.2)}
-$$
-
-</div>
-
-<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
-
-**Lyasoff (2016), p. 1063, (1.3)**
-
-$$
-\stackrel{\mathrm{law}}{=} \left( \int_0^t V_1(t-s, W_t - W_s)\,\mathrm{d}s, \ldots, \int_0^t V_n(t-s, W_t - W_s)\,\mathrm{d}s, W_t \right). \qquad\text{(1.3)}
-$$
-
-</div>
+Lyasoff opens §1 by recalling Yor's integral representation (1.1) for the joint density $\phi_{t,\sigma}(x,y)$ at $\sigma = 2$ (p. 1061) and explains why the non-absolute integrability of the underlying triple integral (failure of Fubini's theorem) stems from viewing (1.1) as a convolution of inverse-gamma densities of the form (1.2) on $\mathbb{R}_{++}$ (p. 1062). On p. 1063, equation (1.3) states the Brownian time-reversibility identity equating the joint law of $\bigl(\int_0^t V_1(s,W_s)\,\mathrm{d}s,\ldots,\int_0^t V_n(s,W_s)\,\mathrm{d}s, W_t\bigr)$ with that of the reversed functionals evaluated along $W_t - W_s$. Proposition 2.2 (p. 1065) introduces the standing notation for the conditional density $\phi_{t,\sigma}(x\mid y)$, the joint density $\phi_{t,\sigma}(x,y) = (2\pi t)^{-1/2} e^{-y^2/(2t)}\phi_{t,\sigma}(x\mid y)$, and the infinite-horizon density $\psi_{\sigma,\nu}(x)$ for $\nu < 0$.
