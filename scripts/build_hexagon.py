@@ -76,6 +76,7 @@ def main() -> int:
             "(or bash scripts/build_arxiv_pdf.sh) first"
         )
     tex = TEX.read_text(encoding="utf-8")
+    tex = tex.replace("included in this archive as LICENSE.", "included in this archive as anc/LICENSE.")
     tex, n_lst = LST_RE.subn(inline_listing, tex)
     figs: list[str] = []
 
@@ -110,11 +111,14 @@ def main() -> int:
     lic = ROOT / "scripts" / "LICENSE-lean4-lstlean"
     if not lic.is_file():
         sys.exit("missing scripts/LICENSE-lean4-lstlean")
-    shutil.copy2(lic, OUT_DIR / "LICENSE")
+    # Hexagon accepts LICENSE files only inside a folder named anc/.
+    (OUT_DIR / "anc").mkdir()
+    shutil.copy2(lic, OUT_DIR / "anc" / "LICENSE")
 
     files = sorted(p for p in OUT_DIR.iterdir() if p.is_file())
-    if any(p.is_dir() for p in OUT_DIR.iterdir()):
-        sys.exit("hexagon staging directory is not flat")
+    files += sorted(p for p in (OUT_DIR / "anc").iterdir() if p.is_file())
+    if any(p.is_dir() for p in OUT_DIR.iterdir() if p.name != "anc"):
+        sys.exit("hexagon staging directory is not flat apart from anc/")
     if len(files) > MAX_FILES:
         sys.exit(f"{len(files)} files exceeds Hexagon's limit of {MAX_FILES}")
     for p in files:
@@ -122,7 +126,7 @@ def main() -> int:
             sys.exit(f"{p.name} is larger than 4 MiB")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         for p in files:
-            z.write(p, p.name)
+            z.write(p, p.relative_to(OUT_DIR).as_posix())
     print(f"inlined {n_lst} listings, flattened {n_fig} figure references ({len(figs)} figures)")
     print(f"wrote {ZIP.relative_to(ROOT)} ({ZIP.stat().st_size} bytes, {len(files)} files)")
     largest = max(files, key=lambda p: p.stat().st_size)
